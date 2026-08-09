@@ -27,6 +27,11 @@ data/
 # OS
 .DS_Store
 
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
 # IDE
 .vscode/
 .idea/
