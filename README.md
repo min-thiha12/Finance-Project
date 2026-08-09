@@ -32,6 +32,8 @@ A note on a bug caught and fixed during development: an early version of the tar
 
 *Baseline = accuracy from naively always predicting "up," reflecting how often the asset actually rose during the test period. A model must beat this to be adding real value.
 
+**Note on the Buy & Hold column:** the three "Buy & Hold Return" figures differ slightly (44.4% / 46.1% / 42.7%) even though buy-and-hold is the same strategy in every row. This is because each model's target definition drops a different number of trailing rows during NaN cleaning — the 1-day target drops 1 row, the 5-day (daily re-check) target drops 5, and the 5-day (full hold) version only samples every 5th day — producing marginally different test-period date ranges (within a few days of each other at the edges). The differences are small enough not to change the conclusions, but the three rows are not measured over an identical set of dates.
+
 ## Key Findings
 
 **Neither daily-reset model beat buy-and-hold.** Both the 1-day and 5-day (daily re-check) models underperformed simple buy-and-hold, and — importantly — the 5-day model's *higher* raw accuracy (53.6% vs 51.9%) did not represent a real improvement in skill. Its baseline was also higher (54.7% vs 53.1%), so the gap below baseline stayed almost identical for both. Raw accuracy alone is a misleading way to judge a model; it must always be read against the correct baseline for its own target.
